@@ -1,0 +1,419 @@
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --text: #1c2333;
+  --muted: #5f6b85; 
+  --primary: #3b6df2;
+  --primary-dark: #244ec0;
+  --border: #dbe3f1;
+  --shadow: 0 12px 30px rgba(22, 36, 77, 0.08);
+}
+
+* {
+  box-sizing: border-box; /* Include padding and border in element's total width and height */
+  margin: 0; /* Remove default margin from all elements */
+  padding: 0; /* Remove default padding from all elements */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Open Sans", sans-serif; /* Set default font for entire body */
+  background: var(--bg); /* Light cool blue-gray background */
+  color: var(--text); /* Dark navy blue text color */
+  line-height: 1.6; /* vertical spacing between lines of text. */
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Montserrat", sans-serif; /* Set default font for h1, h2, h3 */
+  line-height: 1.2; /* vertical spacing between lines of text. */
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.3rem); /* min to max font size */
+  margin: 0.5rem 0 1rem; /* top/bottom margin, no left/right margin */
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem); /* min to max font size */
+  margin-bottom: 1.25rem; /* bottom margin only */
+}
+
+h3 {
+  font-size: 1.1rem; /* 17.6px font size */
+}
+
+p {
+  color: var(--muted); /* Muted slate blue-gray text color */
+}
+
+.container {
+  width: min(1100px, 92%); /* 92% of parent width */
+  margin: 0 auto; /* no top/bottom margin, auto left/right margin */
+}
+
+.section {
+  padding: 5rem 0; /* 80px top/bottom padding, no left/right padding */
+}
+
+.section-soft {
+  background: linear-gradient(180deg, #f9fbff 0%, #eef3ff 100%); /* Background color with transition */
+}
+
+.site-header {
+  position: sticky; /* Stays fixed when scrolling */
+  top: 0; /* Sticks to the top of the viewport */
+  z-index: 1000; /* Ensures header appears above other content */
+  background: rgba(255, 255, 255, 0.9); /* Pure white background with 90% transparency */
+  backdrop-filter: blur(8px); /* Ensures blur is effective */
+  border-bottom: 1px solid var(--border); /* Bottom border color */
+}
+
+.navbar {
+  min-height: 70px; /* minimum height */
+  display: flex; /* Used flexbox for content */
+  align-items: center; /* Vertically center content */
+  justify-content: space-between; /* controls and pushes contents to the edge */
+}
+
+.brand {
+  text-decoration: none; /* Links won't have underlines */
+  color: var(--text); /* Dark navy blue text color */
+  font-family: "Montserrat", sans-serif; /* Font for the class */
+  font-weight: 800; /* Very bold text */
+  font-size: 1.2rem; /* 19.2px font size */
+}
+
+.nav-links {
+  list-style: none; /* List won't be styled */
+  display: flex; /* Use flexbox for content */
+  gap: 1.3rem; /* 20.8px gap */
+}
+
+.nav-toggle {
+  display: none; /* Hidden by default */
+  border: 1px solid var(--border); /* Border color */
+  background: #fff; /* Pure white background */
+  border-radius: 10px; /* Round corners */
+  width: 42px; /* 42px width */
+  height: 42px; /* 42px height */
+  padding: 8px; /* 8px top/bottom/left/right padding */
+  cursor: pointer; /* Change cursor to pointer on hover */
+}
+
+.nav-toggle span {
+  display: block; /* Use block level element for content */
+  width: 100%; /* 100% of viewport width */
+  height: 2px; /* 2px height */
+  background: #2f3b54; /* Dark steel blue background */
+  margin: 5px 0; /* 5px top/bottom margin, no left/right margin */
+  border-radius: 2px; /* Round corners */
+}
+
+.nav-links a {
+  text-decoration: none; /* Links won't have underlines */
+  color: var(--muted); /* Muted slate blue-gray text color */
+  font-weight: 600; /* Semi-bold text */
+  transition: color 0.2s ease; /* Smooth color change on hover (0.2 seconds) */
+}
+
+.nav-links a:hover {
+  color: var(--primary); /* Vivid royal blue text color */
+}
+
+.hero {
+  padding-top: 6.5rem; /* 104px top padding */
+}
+
+.hero-grid {
+  display: grid; /* Use grid container for content */
+  grid-template-columns: 1.2fr 1fr; /* Double grid columns */
+  gap: 2rem; /* 32px gap */
+  align-items: center; /* Vertically center content */
+}
+
+.eyebrow {
+  display: inline-block; /* Makes element stay side by side */
+  font-weight: 700; /* Bold text */
+  font-size: 0.85rem; /* 13.6px font size */
+  letter-spacing: 0.06em; /* Text spacing */
+  text-transform: uppercase; /* Make all text Capital letter */
+  color: var(--primary); /* Vivid royal blue text color */
+}
+
+.hero-text {
+  max-width: 58ch; /* Limits the elements width */
+  margin-bottom: 1.6rem; /* 25.6px bottom margin */
+}
+
+.btn {
+  display: inline-block; /* Makes element stay side by side */
+  border: none; /* no border */
+  border-radius: 999px; /* Round corners */
+  background: var(--primary); /* Vivid royal blue bg color */
+  color: #fff; /* Pure white tex color */
+  text-decoration: none; /* btn won't have underlines */
+  font-weight: 700; /* Bold text */
+  padding: 0.8rem 1.3rem; /* 12.8px top/bottom padding, 20.8px left/right padding */
+  cursor: pointer; /* Change cursor to pointer on hover */
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease; 
+}
+
+.btn:hover {
+  background: var(--primary-dark); /* Deep colbalt blue bg color */
+  transform: translateY(-1px); /* Move upwards by 1px */
+}
+
+.profile-card,
+.about-image {
+  background: linear-gradient(135deg, #dbe7ff, #f0f4ff); /* Background color with transition */
+  border: 1px solid var(--border); /* Border color */
+  box-shadow: var(--shadow); 
+  border-radius: 22px; /* Round corners */
+  overflow: hidden;
+}
+
+.profile-initials,
+.about-label {
+  display: flex; /* Use flexbox for content */
+  align-items: center; /* Vertically center content */
+  justify-content: center; /* Horizontally center content */
+  height: 100%; /* 100% of viewport height */
+  width: 100%; /* 100% of viewport width */
+}
+
+.profile-card {
+  aspect-ratio: 4 / 5;
+  min-height: 420px; /* minimum height */
+}
+
+.profile-card img,
+.about-image img {
+  width: 100%; /* 100% of viewport width */
+  height: 100%; /* 100% of viewport height */
+  object-fit: cover;
+  display: block; /* Use block level element for content */
+}
+
+.profile-card img {
+  object-position: center top;
+}
+
+.about-grid {
+  display: grid; /* Use grid container for content */
+  grid-template-columns: 1fr 1.2fr; /* double grid columns */
+  gap: 2rem; /* 32px gap */
+  align-items: center; /* Vertically center content */
+}
+
+.about-image {
+  min-height: 360px; /* minimum height */
+  height: 100%; /* 100% of viewport height */
+}
+
+.about-grid p + p {
+  margin-top: 0.9rem;
+}
+
+.skills-grid {
+  display: grid; /* Use grid container for content */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem; /* 16px gap */
+}
+
+.skill-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px; /* Round corners */
+  box-shadow: var(--shadow);
+  padding: 1.2rem;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: #b8cbff;
+}
+
+.skill-card p {
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+}
+
+.projects-grid {
+  display: grid; /* Use grid container for content */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.project-card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 16px; /* Round corners */
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+  max-height: 400px; /* maximum height */
+  display: flex; /* Use flexbox for content */
+  flex-direction: column; /* Stack content vertically */
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+.project-image {
+  min-height: 220px; /* minimum height */
+  background: linear-gradient(135deg, #b8ceff, #dce7ff);
+  display: grid; /* Use grid container for content */
+  place-items: center;
+  font-family: "Montserrat", sans-serif;
+  color: #26408d;
+  font-weight: 700; /* Bold text */
+  overflow: hidden;
+}
+
+.project-image img {
+  width: 100%; /* 100% of viewport width */
+  height: 100%; /* 100% of viewport height */
+  min-height: 220px;
+  object-fit: cover;
+  display: block; /* Use block level element for content */
+}
+
+.project-initials,
+.profile-initials,
+.about-label {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 800; /* Very bold text */
+  color: #2f4f9f;
+  letter-spacing: 0.06em;
+}
+
+.project-content {
+  padding: 1rem; /* 16px all round padding */
+}
+
+.project-content p {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.stack {
+  color: #3859ae;
+  font-weight: 600; /* Semi bold text */
+}
+
+.contact-grid {
+  display: grid; /* Use grid container for content */
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.contact-list {
+  list-style: none;
+  margin-top: 1rem;
+  display: grid; /* Use grid container for content */
+  gap: 0.35rem;
+  color: #4c5b78;
+}
+
+.contact-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 14px; /* Round corners */
+  padding: 1rem;
+  display: grid; /* Use grid container for content */
+  gap: 0.55rem;
+}
+
+.contact-form label {
+  font-weight: 600; /* Semi bold text */
+  color: #2f3b54;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%; /* 100% of viewport width */
+  border: 1px solid #c9d7f5;
+  border-radius: 10px; /* Round corners */
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  color: var(--text);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 109, 242, 0.15);
+}
+
+.site-footer {
+  background: #182037;
+  color: #c8d2ec;
+  padding: 1.25rem 0;
+  text-align: center;
+}
+
+.site-footer p {
+  color: inherit;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .navbar {
+    min-height: auto;
+    padding: 0.7rem 0;
+    display: grid; /* Use grid container for content */
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    row-gap: 0.7rem;
+  }
+
+  .nav-toggle {
+    display: inline-block;
+    justify-self: end;
+  }
+
+  .nav-links {
+    grid-column: 1 / -1;
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 0.5rem 0 0.2rem;
+  }
+
+  .nav-links.is-open {
+    display: flex; /* Use flexbox for content */
+  }
+
+  .hero-grid,
+  .about-grid,
+  .projects-grid,
+  .contact-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+}
