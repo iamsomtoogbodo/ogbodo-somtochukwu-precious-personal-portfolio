@@ -82,7 +82,7 @@ p {
 
 .brand {
   text-decoration: none; /* Links won't have underlines */
-  color: var(--text); /* Dark navy blue text color */
+  color: var(--primary-dark); /* Vivid royal blue text color */
   font-family: "Montserrat", sans-serif; /* Font for the class */
   font-weight: 800; /* Very bold text */
   font-size: 1.2rem; /* 19.2px font size */
